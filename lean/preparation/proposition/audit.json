@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The floors at n = 2 and n = 3 are 3 and 5. At these orders k + 1 equals 2n and the source omits the terms using it.",
+      "clause": "side-length-and-floor",
+      "conclusion": "The same chord lengths feed the least-defect expression at every admissible order in the source and the frozen declaration.",
+      "definitions": "The natural floor of the nonnegative real product n times the positive square root of three is coerced to Int. The upper chord length is k + 1 in minimumDefect.",
+      "dependencies": "The translation uses the real square root, the natural floor and the canonical coercions into Real and Int from Mathlib.",
+      "hypotheses": "The bound 2 ≤ n is the only hypothesis on the side length. In particular, no Pell condition restricts the universal statement.",
+      "nonvacuity": "Every natural number from two onward satisfies the domain guard. At each such n, IsLeast separately requires an attainable value.",
+      "quantifiers": "The outer universal quantifier ranges over all integer side lengths at least two. Nat with the guard 2 ≤ n represents precisely those integers.",
+      "scope_and_credit": "The domain and chord lengths are those of Roldán’s Conjecture 6.3 and its preceding paragraph in arXiv:2612.12915v1, page 24.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Closed triangles may meet on shared edges or vertices. Distinct unit triangles have disjoint interiors, so disjoint cell sets allow the boundary contacts in the paper.",
+      "clause": "admissible-three-piece-partition",
+      "conclusion": "Each admitted triple is a partition into pairwise noncongruent convex polyiamonds. Plane equivalences preserving squared distance include both orientation-preserving and orientation-reversing isometries.",
+      "definitions": "The axial basis at 60 degrees gives the regular hexagon with bounds on x, y and x + y. Closed unit triangles form each region, and squared distance in this basis is dx² + dx·dy + dy².",
+      "dependencies": "Cell.triangle, Cell.inHex, region and sqDist supply the lattice, convex regions and Euclidean metric used in Partitions and Congruent.",
+      "hypotheses": "The cell sets are nonempty and disjoint, their union consists of precisely the cells contained in the hexagon, and their three closed regions are convex.",
+      "nonvacuity": "The IsLeast witness must satisfy Partitions and Noncongruent for the same triple, and all three cell sets must be nonempty.",
+      "quantifiers": "Pieces contains exactly three finite sets of cells. Coverage is quantified over every lattice cell, and all three unordered pairs satisfy both disjointness and noncongruence.",
+      "scope_and_credit": "The geometric conventions are in Roldán’s §1, page 2, and the exactly-three-piece restriction is the specialization of D_r(n) in §1.1, page 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When two areas agree the nested extrema still give the correct difference. Congruence of shapes is tested separately by the isometry predicate.",
+      "clause": "cell-count-defect",
+      "conclusion": "Pieces.defect is the nonnegative integer difference between the largest and smallest areas, in the same units as D_3(n).",
+      "definitions": "spread a b c subtracts the nested minimum of the three integers from their nested maximum, as in the paper’s area convention.",
+      "dependencies": "Finset.card measures area because two distinct cells share at most boundary portions, and the triangle orientation is part of the cell index.",
+      "hypotheses": "A piece is a union of finitely many whole unit triangles, and each unit triangle contributes one unit of area.",
+      "nonvacuity": "This definition applies to the attaining partition and every competitor, so both halves of the minimum claim compare the same scalar.",
+      "quantifiers": "The same defect is calculated for each admissible triple. The area arguments are the three cell counts coerced from Nat to Int.",
+      "scope_and_credit": "The unit-area and defect conventions are given before Definition 1.1 on Roldán’s page 2, with the three-piece minimum defined on page 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 and n = 3 the full-chord term using k + 1 is omitted. At n ≥ 4 both retained chord lengths lie strictly between n and 2n.",
+      "clause": "full-chord-value",
+      "conclusion": "fullDefectTwice is twice the spread of the paper’s three areas, and preserving the common scale preserves the comparisons in the candidate.",
+      "definitions": "A chord piece of x − n strips has area x² − n². Subtracting the two chord-piece areas from the 6n² area of the hexagon yields the third area 8n² − x² − y².",
+      "dependencies": "The areas use Lemma 2.2 and the area triple on page 24. Proposition 5.3 supplies the geometry of the retained pair.",
+      "hypotheses": "The geometric evaluation concerns two full chords of a full-chord partition with the strip counts in the range described before Conjecture 6.3.",
+      "nonvacuity": "Proposition 5.3 supplies an actual admissible full-chord partition for the pair retained at every n at least four.",
+      "quantifiers": "The auxiliary expression uses integer chord lengths x and y. The conjectural minimum evaluates it only at x = k and y = k + 1 with n at least four.",
+      "scope_and_credit": "The full-chord candidate and its construction are due to Roldán. The final conjecture minimizes over all admissible partitions, including the other forms.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Residues 0, 1, 2, 3 give distances 0, 1, 2, 1. When k + 1 equals 2n at n = 2 or 3, the candidate excludes this out-of-range evaluation.",
+      "clause": "t-partition-value",
+      "conclusion": "The code computes max(2L, 3|e| + L), twice the formula max(L, (3|e| + L)/2) in the frozen manuscript and Lemma 6.4.",
+      "definitions": "With r the integer remainder of x − n modulo four, min r (4 − r) is the distance ρ. The other quantities are e = x² − 3n² and L = (3n − x)ρ.",
+      "dependencies": "Taking e modulo two gives x − n modulo two, as does L because ρ and 3n − x each have that parity. Thus 3|e| + L is even.",
+      "hypotheses": "The auxiliary T-partition has first chord of length x and a second cut ending on it. The auxiliary spread minimizes over cuts with congruence ignored.",
+      "nonvacuity": "Lemma 6.4 supplies a second cut attaining its auxiliary value. Attainment in the target must additionally satisfy pairwise noncongruence.",
+      "quantifiers": "The paper’s lemma takes n at least two and an integer x with n < x < 2n. The target uses this expression at k and, when n is at least four, at k + 1.",
+      "scope_and_credit": "The auxiliary second-cut formula is Roldán’s Lemma 6.4, page 25. The additional geometric restriction on an attaining triple comes from Conjecture 6.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The preceding source convention suppresses both upper-chord terms at n = 2 and 3. The retained lower T terms give 6 and 8, as in Table 1.",
+      "clause": "piecewise-exact-value",
+      "conclusion": "The branches give the source’s numerical candidate in elementary triangle units. The doubled full-chord and T terms are even, so Int division yields the exact value.",
+      "definitions": "minimumDefect divides the selected doubled value by two. For n at least four, the nested min is the minimum of the two T values and the full-chord value.",
+      "dependencies": "The conversion uses the twice-scaled full-chord and second-cut formulas and the evenness of their values, so minimization and exact halving commute.",
+      "hypotheses": "The surrounding universal guard 2 ≤ n ensures the branch n ≤ 3 consists exactly of n = 2 and n = 3.",
+      "nonvacuity": "The expression selects a definite value in each allowed branch. The outer IsLeast requires that value to occur as a defect of a valid triple.",
+      "quantifiers": "The value is evaluated at every n in the guarded domain, using the lower chord floor k defined in wishpool_target_prop.",
+      "scope_and_credit": "The uniform formula is posed by Roldán in Conjecture 6.3, restated in §10 item (1). The Proposition 6.2 and 6.5 values cover particular families.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paper uses infinity when no r-piece partition exists. IsLeast gives a finite attained minimum at each n ≥ 2, and the theorem leaves n = 1 outside its range.",
+      "clause": "attainment-and-lower-bound",
+      "conclusion": "IsLeast is membership in the defect set together with a lower bound for that set. Its direction is candidate ≤ defect for each admissible partition.",
+      "definitions": "The set in IsLeast is the set of integers d represented by a triple satisfying both Partitions n and Noncongruent with defect equal to d.",
+      "dependencies": "The proposition uses the unrestricted geometric class and the exact candidate. Theorem 1’s two-chord and Y classification is part of Roldán’s proof framework.",
+      "hypotheses": "Every witness and every competitor is subject to the same conditions of whole-cell coverage, nonemptiness, convexity and pairwise noncongruence.",
+      "nonvacuity": "Set membership in IsLeast forces an admissible partition attaining the stated value, which is stronger than a universal inequality over a possibly empty set.",
+      "quantifiers": "For each n in the guarded domain there must be an admissible witness with the stated defect, and every admissible competing triple must obey the lower bound.",
+      "scope_and_credit": "Roldán poses the exact minimum in v1. The fixed TrureTuring declaration proves a least-value statement in its own cell model, with a target-level transport still due.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "692126ae71f465260d7efeff18340caf742f2e7c49a94400afb477ab078fbf7d",
+  "repository": "lean4human/L4H-20261209-222157-C70B-RoldanTaeuberArpThreePieceMinimum",
+  "reviewer_operation": "site-review-3_OsypEzoiSjYVnZtilRw2WJCsq5JtKrMKnc6MLBNZ8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen source covers the whole statement of Conjecture 6.3 in arXiv:2612.12915v1, including the lattice conventions on pages 2 and 4, both branches with the omission on page 24 and the auxiliary formula on page 25. The proposition preserves the entire quantifier range and all constraints on a three-piece partition. Its IsLeast entails both the lower bound and an admissible attaining partition in the source area units. The separate questions in §10 have their own coordinates, and the fixed TrureTuring declaration is credited as a subsequent solution in its cell model.",
+  "source_digest": "fe095964fbacc2126ed3b002d469bcbdc2d97e8fd775722bbd0ba4d21bbd4165",
+  "target_id": "proposition"
+}

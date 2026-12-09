@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 2$, let $D_3(n)$ be the minimum defect among admissible partitions of the regular triangular-lattice hexagon of side length $n$. Set $x_-=\\lfloor n\\sqrt{3}\\rfloor$ and $x_+=x_-+1$.",
+      "id": "side-length-and-floor",
+      "lean_fragment": "  ∀ (n : ℕ), 2 ≤ n →\n    let k : ℤ := (⌊(n : ℝ) * Real.sqrt 3⌋₊ : ℕ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each side of the regular hexagon lies on a triangular-lattice line. An admissible partition consists of exactly three nonempty convex polyiamonds, meaning convex unions of unit lattice triangles. Their interiors are pairwise disjoint, their union is the hexagon, and no two pieces are related by a Euclidean plane isometry, including reflections.",
+      "id": "admissible-three-piece-partition",
+      "lean_fragment": "def Roldan63.Pieces.Partitions (n : ℤ) (p : Pieces) : Prop :=\n  (∀ c : Cell, c ∈ (p.first ∪ p.second) ∪ p.third ↔ c.inHex n) ∧\n    Disjoint p.first p.second ∧ Disjoint p.first p.third ∧ Disjoint p.second p.third ∧\n    p.first.Nonempty ∧ p.second.Nonempty ∧ p.third.Nonempty ∧\n    Convex ℝ (region p.first) ∧ Convex ℝ (region p.second) ∧ Convex ℝ (region p.third)\n\ndef Roldan63.Pieces.Noncongruent (p : Pieces) : Prop :=\n  ¬ Congruent p.first p.second ∧ ¬ Congruent p.first p.third ∧ ¬ Congruent p.second p.third",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With one unit of area per unit triangle, the defect is the spread of the three areas, where $\\operatorname{spread}(a,b,c)=\\max\\{a,b,c\\}-\\min\\{a,b,c\\}$.",
+      "id": "cell-count-defect",
+      "lean_fragment": "def Roldan63.spread (a b c : ℤ) : ℤ := max a (max b c) - min a (min b c)\n\n/-- The defect in elementary triangular cells. -/\ndef Roldan63.Pieces.defect (p : Pieces) : ℤ :=\n  spread p.first.card p.second.card p.third.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathrm{I}_n(x,y)&=\\operatorname{spread}\\bigl(x^2-n^2,\\,y^2-n^2,\\,8n^2-x^2-y^2\\bigr),\\\\",
+      "id": "full-chord-value",
+      "lean_fragment": "def Roldan63.fullDefectTwice (n x y : ℤ) : ℤ :=\n  2 * spread (x ^ 2 - n ^ 2) (y ^ 2 - n ^ 2) (8 * n ^ 2 - x ^ 2 - y ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The auxiliary term $\\mathrm{I}_n(x,y)$ is the spread for two full chords of lengths $x$ and $y$ cutting off pieces with $x-n$ and $y-n$ strips. The term $\\mathrm{II}_n(x)$ is the least spread in a T-partition with first chord of length $x$ and second cut ending on that chord, ignoring congruence in this auxiliary minimization. For $n<x<2n$, let $\\rho=\\min_{j\\in\\mathbb Z}|x-n-4j|$. Lemma 6.4 gives the second formula below.\n$$\n\\begin{aligned}\n\\mathrm{I}_n(x,y)&=\\operatorname{spread}\\bigl(x^2-n^2,\\,y^2-n^2,\\,8n^2-x^2-y^2\\bigr),\\\\\n\\mathrm{II}_n(x)&=\\max\\left\\{L,\\frac{3|x^2-3n^2|+L}{2}\\right\\},\n\\qquad L=(3n-x)\\rho.\n\\end{aligned}\n$$",
+      "id": "t-partition-value",
+      "lean_fragment": "def Roldan63.tDefectTwice (n x : ℤ) : ℤ :=\n  let e := x ^ 2 - 3 * n ^ 2\n  let r := (x - n) % 4\n  let l := (3 * n - x) * min r (4 - r)\n  max (2 * l) (3 * |e| + l)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nD_3(n)=\n\\begin{cases}\n\\mathrm{II}_n(x_-), & n=2,3,\\\\\n\\min\\bigl\\{\\mathrm{II}_n(x_-),\\,\\mathrm{II}_n(x_+),\\,\\mathrm{I}_n(x_-,x_+)\\bigr\\}, & n\\ge 4.\n\\end{cases}\n$$",
+      "id": "piecewise-exact-value",
+      "lean_fragment": "def Roldan63.minimumDefect (n k : ℤ) : ℤ :=\n  (if n ≤ 3 then tDefectTwice n k\n   else min (tDefectTwice n k) (min (tDefectTwice n (k + 1)) (fullDefectTwice n k (k + 1)))) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In each case, every admissible partition must have defect at least the displayed value, and some admissible partition must attain it.",
+      "id": "attainment-and-lower-bound",
+      "lean_fragment": "    IsLeast\n      {d : ℤ | ∃ p : Roldan63.Pieces, p.Partitions n ∧ p.Noncongruent ∧ p.defect = d}\n      (Roldan63.minimumDefect n k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b6b54067f4b12c245d8f8702e8c65c005d7a8954",
+  "reading": {
+    "en": {
+      "contribution": "The target states the minimum as an attained integer value at each order, using the two T-partition candidates and the full-chord candidate with Roldán’s small-order convention.",
+      "credit": "Érika Roldán introduced the Sophie Taeuber-Arp Problem, posed Conjecture 6.3 and proved the auxiliary formula. The fixed TrureTuring declaration is credited as a subsequent result in its cell model.",
+      "motivation": "The exact minimum measures how closely three pairwise noncongruent convex lattice pieces of a regular hexagon can approach equal area.",
+      "statement": "For each integer $n\\ge 2$, let $D_3(n)$ be the minimum defect among admissible partitions of the regular triangular-lattice hexagon of side length $n$. Set $x_-=\\lfloor n\\sqrt{3}\\rfloor$ and $x_+=x_-+1$. Prove Roldán's conjecture\n$$\nD_3(n)=\n\\begin{cases}\n\\mathrm{II}_n(x_-), & n=2,3,\\\\\n\\min\\bigl\\{\\mathrm{II}_n(x_-),\\,\\mathrm{II}_n(x_+),\\,\\mathrm{I}_n(x_-,x_+)\\bigr\\}, & n\\ge 4.\n\\end{cases}\n$$\nIn each case, every admissible partition must have defect at least the displayed value, and some admissible partition must attain it.",
+      "title": "Three-piece minimum in the Sophie Taeuber-Arp Problem (Roldán, Conjecture 6.3)"
+    },
+    "zh": {
+      "contribution": "目标以格片数为面积单位，逐个边长要求证明普遍下界及其达到性，并保留边长二、三时的省项约定。",
+      "credit": "Érika Roldán 提出索菲·陶伯-阿尔普问题及猜想 6.3，并证明 T 形剖分的辅助公式。固定的 TrureTuring 声明给出了其格片模型中的后续证明。",
+      "motivation": "此精确最小值刻画三角格正六边形剖成三个两两不全等的凸片时，三片面积所能达到的最佳均衡程度。",
+      "statement": "对每个整数 $n\\ge 2$，记 $D_3(n)$ 为三角格中边长为 $n$ 的正六边形在所有合法剖分中的最小亏量。令 $x_-=\\lfloor n\\sqrt{3}\\rfloor$，$x_+=x_-+1$。证明罗尔丹猜想\n$$\nD_3(n)=\n\\begin{cases}\n\\mathrm{II}_n(x_-), & n=2,3,\\\\\n\\min\\bigl\\{\\mathrm{II}_n(x_-),\\,\\mathrm{II}_n(x_+),\\,\\mathrm{I}_n(x_-,x_+)\\bigr\\}, & n\\ge 4.\n\\end{cases}\n$$\n对每个这样的 $n$，须证明等号右侧是所有合法剖分的亏量下界，并构造达到该下界的合法剖分。",
+      "title": "索菲·陶伯-阿尔普问题的三片最小亏量（罗尔丹猜想 6.3）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-222157-C70B-RoldanTaeuberArpThreePieceMinimum",
+  "review_scope": {
+    "boundary_cases": "Orders two and three retain only the lower T candidate because the upper chord reaches length 2n. Order one lies outside the conjecture. The closed-cell representation permits shared edges and vertices.",
+    "correspondence": {
+      "conclusion": "The displayed piecewise candidate in unit-triangle area is a lower bound on every admissible defect and is realized by at least one admissible partition.",
+      "correspondence": "The frozen target has a universal Nat quantifier with the lower guard, then takes the natural floor of the real chord length and asserts IsLeast over the attainable integer defects with the stated value.",
+      "definitions": "The lattice hexagon and closed unit triangles model the geometric region and its cell decomposition. Congruence uses all squared-distance-preserving bijections of the plane. Defect is the spread of the three cell counts.",
+      "hypotheses": "The side length is an integer at least two. Admissible partitions consist of exactly three nonempty convex unions of unit cells, with disjoint interiors, full coverage and pairwise noncongruence.",
+      "reviewer": "site-review-3_OsypEzoiSjYVnZtilRw2WJCsq5JtKrMKnc6MLBNZ8",
+      "scope": "This is the three-piece exact-value conjecture. The questions about perfect partitions, the unrestricted defect S△, four-piece defects and five-piece shapes have their own paper coordinates.",
+      "source_statement": "Roldán, arXiv:2612.12915v1, Conjecture 6.3 in §6, page 24, including the preceding small-order convention and the full-chord area expression. Lemma 6.4 on page 25 gives the auxiliary T formula."
+    },
+    "dependencies": "The source data are §1 and §1.1, the full-chord area calculation before Conjecture 6.3 and the second-cut formula of Lemma 6.4. The Lean target uses Mathlib convexity, finite sets, square root, floor and order.",
+    "domains": "The side is Nat with guard 2 ≤ n, axial lattice coordinates and areas are Int, the two axial coordinates of each plane point are Real, and pieces are finite sets of elementary cells.",
+    "nonvacuity": "IsLeast requires membership of the specified candidate in the attainable defect set. Membership supplies one nonempty convex, pairwise noncongruent triple covering the hexagon at each allowed order.",
+    "preparer": "site-publication-b6b54067f4b12c245d8f8702e8c65c005d7a8954",
+    "reviewer": "site-review-3_OsypEzoiSjYVnZtilRw2WJCsq5JtKrMKnc6MLBNZ8",
+    "source_sha256": "fe095964fbacc2126ed3b002d469bcbdc2d97e8fd775722bbd0ba4d21bbd4165",
+    "target_digest": "9e6f19feef0070a2c87a31b16f1fb25a95244ace73f5a8f449e12e403900a036"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Érika Roldán"
+    ],
+    "locator": "§6, p. 24, Conjecture 6.3 and the convention in the preceding paragraph.",
+    "path": "README.md",
+    "prior_credit": "Érika Roldán posed Conjecture 6.3 and proved the two-parallel-chord construction (Proposition 5.3), the closed formula for the auxiliary T-partition minimum (Lemma 6.4), and exact values on Pell families (Propositions 6.2 and 6.5). The fixed TrureTuring declaration roldan_three_piece_defect_minimum supplies the attained minimum for every admissible side length.",
+    "revision": "b6b54067f4b12c245d8f8702e8c65c005d7a8954",
+    "sha256": "fe095964fbacc2126ed3b002d469bcbdc2d97e8fd775722bbd0ba4d21bbd4165"
+  },
+  "source_digest": "fe095964fbacc2126ed3b002d469bcbdc2d97e8fd775722bbd0ba4d21bbd4165",
+  "sources": {
+    "README.md": {
+      "sha256": "fe095964fbacc2126ed3b002d469bcbdc2d97e8fd775722bbd0ba4d21bbd4165"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-! Érika Roldán, *The Sophie Taeuber-Arp Problem*, arXiv:2612.12915v1,\nConjecture 6.3 and Lemma 6.4. -/\n\n/-- A unit triangular cell in axial coordinates. The two orientations divide the\nunit coordinate parallelogram at `(x, y)` along the diagonal on which `x + y` has a fixed value. -/\nstructure Roldan63.Cell where\n  x : ℤ\n  y : ℤ\n  upper : Bool\n  deriving DecidableEq\n\n/-- Real axial coordinates in the basis of two unit vectors at 60 degrees. -/\nabbrev Roldan63.Plane := ℝ × ℝ\n\nopen Roldan63\n\n/-- The closed triangle on either side of `x + y + 1` in the unit parallelogram. -/\ndef Roldan63.Cell.triangle (c : Cell) : Set Plane :=\n  {p | (c.x : ℝ) ≤ p.1 ∧ p.1 ≤ (c.x : ℝ) + 1 ∧\n    (c.y : ℝ) ≤ p.2 ∧ p.2 ≤ (c.y : ℝ) + 1 ∧\n    (if c.upper then (c.x : ℝ) + (c.y : ℝ) + 1 ≤ p.1 + p.2\n     else p.1 + p.2 ≤ (c.x : ℝ) + (c.y : ℝ) + 1)}\n\n/-- The cell is contained in the hexagon given by `|x|, |y|, |x+y| ≤ n`.\nThe minimum and maximum of the coordinate sum differ by one on each cell. -/\ndef Roldan63.Cell.inHex (n : ℤ) (c : Cell) : Prop :=\n  let s := c.x + c.y + (if c.upper then 1 else 0)\n  -n ≤ c.x ∧ c.x + 1 ≤ n ∧ -n ≤ c.y ∧ c.y + 1 ≤ n ∧ -n ≤ s ∧ s + 1 ≤ n\n\n/-- The union of the closed triangular cells of a piece. -/\ndef Roldan63.region (cells : Finset Cell) : Set Plane :=\n  {p | ∃ c ∈ cells, p ∈ c.triangle}\n\n/-- Squared Euclidean distance expressed in the axial basis. -/\ndef Roldan63.sqDist (p q : Plane) : ℝ :=\n  let dx := p.1 - q.1\n  let dy := p.2 - q.2\n  dx ^ 2 + dx * dy + dy ^ 2\n\n/-- An arbitrary Euclidean plane isometry, including a reflection, can identify pieces. -/\ndef Roldan63.Congruent (a b : Finset Cell) : Prop :=\n  ∃ f : Plane ≃ Plane, (∀ p q, sqDist (f p) (f q) = sqDist p q) ∧\n    f '' region a = region b\n\nstructure Roldan63.Pieces where\n  first : Finset Cell\n  second : Finset Cell\n  third : Finset Cell\n\n/-- The three nonempty, convex cell unions cover the hexagon and share no cells. -/\ndef Roldan63.Pieces.Partitions (n : ℤ) (p : Pieces) : Prop :=\n  (∀ c : Cell, c ∈ (p.first ∪ p.second) ∪ p.third ↔ c.inHex n) ∧\n    Disjoint p.first p.second ∧ Disjoint p.first p.third ∧ Disjoint p.second p.third ∧\n    p.first.Nonempty ∧ p.second.Nonempty ∧ p.third.Nonempty ∧\n    Convex ℝ (region p.first) ∧ Convex ℝ (region p.second) ∧ Convex ℝ (region p.third)\n\ndef Roldan63.Pieces.Noncongruent (p : Pieces) : Prop :=\n  ¬ Congruent p.first p.second ∧ ¬ Congruent p.first p.third ∧ ¬ Congruent p.second p.third\n\ndef Roldan63.spread (a b c : ℤ) : ℤ := max a (max b c) - min a (min b c)\n\n/-- The defect in elementary triangular cells. -/\ndef Roldan63.Pieces.defect (p : Pieces) : ℤ :=\n  spread p.first.card p.second.card p.third.card\n\n/-- Twice the full-chord defect `I(x, y)` from the three areas in §6. -/\ndef Roldan63.fullDefectTwice (n x y : ℤ) : ℤ :=\n  2 * spread (x ^ 2 - n ^ 2) (y ^ 2 - n ^ 2) (8 * n ^ 2 - x ^ 2 - y ^ 2)\n\n/-- Twice `II(x)` from Lemma 6.4. The residue gives the distance to a multiple of four. -/\ndef Roldan63.tDefectTwice (n x : ℤ) : ℤ :=\n  let e := x ^ 2 - 3 * n ^ 2\n  let r := (x - n) % 4\n  let l := (3 * n - x) * min r (4 - r)\n  max (2 * l) (3 * |e| + l)\n\n/-- The conjectural value in source units, with the two terms using `k + 1`\nomitted at side lengths two and three. -/\ndef Roldan63.minimumDefect (n k : ℤ) : ℤ :=\n  (if n ≤ 3 then tDefectTwice n k\n   else min (tDefectTwice n k) (min (tDefectTwice n (k + 1)) (fullDefectTwice n k (k + 1)))) / 2\n\n/-- For every admissible side length, the displayed value is attained and is a lower bound\nfor every admissible defect. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 2 ≤ n →\n    let k : ℤ := (⌊(n : ℝ) * Real.sqrt 3⌋₊ : ℕ)\n    IsLeast\n      {d : ℤ | ∃ p : Roldan63.Pieces, p.Partitions n ∧ p.Noncongruent ∧ p.defect = d}\n      (Roldan63.minimumDefect n k)\n",
+    "state": "preparing",
+    "target_digest": "9e6f19feef0070a2c87a31b16f1fb25a95244ace73f5a8f449e12e403900a036"
+  },
+  "target_id": "proposition"
+}
