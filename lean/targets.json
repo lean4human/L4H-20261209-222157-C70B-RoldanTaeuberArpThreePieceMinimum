@@ -24,6 +24,30 @@
           "value": "精确公式刻画每个边长下，三个两两不全等的凸片所能达到的最佳面积均衡程度。"
         }
       },
+      "review": {
+        "boundary_cases": "Orders two and three retain only the lower T candidate because the upper chord reaches length 2n. Order one lies outside the conjecture. The closed-cell representation permits shared edges and vertices.",
+        "correspondence": {
+          "conclusion": "The displayed piecewise candidate in unit-triangle area is a lower bound on every admissible defect and is realized by at least one admissible partition.",
+          "correspondence": "The frozen target has a universal Nat quantifier with the lower guard, then takes the natural floor of the real chord length and asserts IsLeast over the attainable integer defects with the stated value.",
+          "definitions": "The lattice hexagon and closed unit triangles model the geometric region and its cell decomposition. Congruence uses all squared-distance-preserving bijections of the plane. Defect is the spread of the three cell counts.",
+          "hypotheses": "The side length is an integer at least two. Admissible partitions consist of exactly three nonempty convex unions of unit cells, with disjoint interiors, full coverage and pairwise noncongruence.",
+          "reviewer": "site-review-3_OsypEzoiSjYVnZtilRw2WJCsq5JtKrMKnc6MLBNZ8",
+          "scope": "This is the three-piece exact-value conjecture. The questions about perfect partitions, the unrestricted defect S△, four-piece defects and five-piece shapes have their own paper coordinates.",
+          "source_statement": "Roldán, arXiv:2612.12915v1, Conjecture 6.3 in §6, page 24, including the preceding small-order convention and the full-chord area expression. Lemma 6.4 on page 25 gives the auxiliary T formula."
+        },
+        "dependencies": "The source data are §1 and §1.1, the full-chord area calculation before Conjecture 6.3 and the second-cut formula of Lemma 6.4. The Lean target uses Mathlib convexity, finite sets, square root, floor and order.",
+        "domains": "The side is Nat with guard 2 ≤ n, axial lattice coordinates and areas are Int, the two axial coordinates of each plane point are Real, and pieces are finite sets of elementary cells.",
+        "evidence": {
+          "audit_sha256": "68593a59194e20c5e0d2e26c234160da8d8202a81c52157100e1c884e6b8c7a7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "692126ae71f465260d7efeff18340caf742f2e7c49a94400afb477ab078fbf7d"
+        },
+        "nonvacuity": "IsLeast requires membership of the specified candidate in the attainable defect set. Membership supplies one nonempty convex, pairwise noncongruent triple covering the hexagon at each allowed order.",
+        "preparer": "site-publication-b6b54067f4b12c245d8f8702e8c65c005d7a8954",
+        "reviewer": "site-review-3_OsypEzoiSjYVnZtilRw2WJCsq5JtKrMKnc6MLBNZ8",
+        "source_sha256": "fe095964fbacc2126ed3b002d469bcbdc2d97e8fd775722bbd0ba4d21bbd4165",
+        "target_digest": "9e6f19feef0070a2c87a31b16f1fb25a95244ace73f5a8f449e12e403900a036"
+      },
       "source": {
         "authors": [
           "Érika Roldán"
@@ -34,7 +58,7 @@
         "revision": "b6b54067f4b12c245d8f8702e8c65c005d7a8954",
         "sha256": "fe095964fbacc2126ed3b002d469bcbdc2d97e8fd775722bbd0ba4d21bbd4165"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9e6f19feef0070a2c87a31b16f1fb25a95244ace73f5a8f449e12e403900a036"
     }
   }
