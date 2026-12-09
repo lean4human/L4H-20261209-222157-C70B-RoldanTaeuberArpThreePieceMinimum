@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-222157-C70B-RoldanTaeuberArpThreePieceMinimum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 2$, let $D_3(n)$ be the minimum defect among admissible partitions of the regular triangular-lattice hexagon of side length $n$. Set $x_-=\\lfloor n\\sqrt{3}\\rfloor$ and $x_+=x_-+1$. Prove Roldán's conjecture\n$$\nD_3(n)=\n\\begin{cases}\n\\mathrm{II}_n(x_-), & n=2,3,\\\\\n\\min\\bigl\\{\\mathrm{II}_n(x_-),\\,\\mathrm{II}_n(x_+),\\,\\mathrm{I}_n(x_-,x_+)\\bigr\\}, & n\\ge 4.\n\\end{cases}\n$$\nIn each case, every admissible partition must have defect at least the displayed value, and some admissible partition must attain it.",
+          "title": "Three-piece minimum in the Sophie Taeuber-Arp Problem (Roldán, Conjecture 6.3)",
+          "value": "The exact value quantifies how closely three pairwise noncongruent convex pieces can approach equal area for each side length."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 2$，记 $D_3(n)$ 为三角格中边长为 $n$ 的正六边形在所有合法剖分中的最小亏量。令 $x_-=\\lfloor n\\sqrt{3}\\rfloor$，$x_+=x_-+1$。证明罗尔丹猜想\n$$\nD_3(n)=\n\\begin{cases}\n\\mathrm{II}_n(x_-), & n=2,3,\\\\\n\\min\\bigl\\{\\mathrm{II}_n(x_-),\\,\\mathrm{II}_n(x_+),\\,\\mathrm{I}_n(x_-,x_+)\\bigr\\}, & n\\ge 4.\n\\end{cases}\n$$\n对每个这样的 $n$，须证明等号右侧是所有合法剖分的亏量下界，并构造达到该下界的合法剖分。",
+          "title": "索菲·陶伯-阿尔普问题的三片最小亏量（罗尔丹猜想 6.3）",
+          "value": "精确公式刻画每个边长下，三个两两不全等的凸片所能达到的最佳面积均衡程度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Érika Roldán"
+        ],
+        "locator": "§6, p. 24, Conjecture 6.3 and the convention in the preceding paragraph.",
+        "path": "README.md",
+        "prior_credit": "Érika Roldán posed Conjecture 6.3 and proved the two-parallel-chord construction (Proposition 5.3), the closed formula for the auxiliary T-partition minimum (Lemma 6.4), and exact values on Pell families (Propositions 6.2 and 6.5). The fixed TrureTuring declaration roldan_three_piece_defect_minimum supplies the attained minimum for every admissible side length.",
+        "revision": "b6b54067f4b12c245d8f8702e8c65c005d7a8954",
+        "sha256": "fe095964fbacc2126ed3b002d469bcbdc2d97e8fd775722bbd0ba4d21bbd4165"
+      },
+      "state": "preparing",
+      "target_digest": "9e6f19feef0070a2c87a31b16f1fb25a95244ace73f5a8f449e12e403900a036"
+    }
+  }
 }
