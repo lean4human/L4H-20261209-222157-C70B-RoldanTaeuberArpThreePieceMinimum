@@ -26,7 +26,7 @@ def Roldan63.Cell.triangle (c : Cell) : Set Plane :=
 /-- The cell is contained in the hexagon given by `|x|, |y|, |x+y| ≤ n`.
 The minimum and maximum of the coordinate sum differ by one on each cell. -/
 def Roldan63.Cell.inHex (n : ℤ) (c : Cell) : Prop :=
-  let s := c.x + c.y + (if c.upper then 1 else 0)
+  let s := c.x + c.y + (if c.upper then 1 else 0);
   -n ≤ c.x ∧ c.x + 1 ≤ n ∧ -n ≤ c.y ∧ c.y + 1 ≤ n ∧ -n ≤ s ∧ s + 1 ≤ n
 
 /-- The union of the closed triangular cells of a piece. -/

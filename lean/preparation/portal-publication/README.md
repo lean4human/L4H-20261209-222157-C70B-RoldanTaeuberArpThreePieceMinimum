@@ -38,3 +38,25 @@ The portal freezes the statement below and registers the exact [Lean target](../
     $$
     
     For $n=2,3$, one has $x_+=2n$. The convention immediately preceding Conjecture 6.3 omits both terms involving $x_+$.
+
+## Source attribution
+
+Authors: Érika Roldán
+
+Location: §6, p. 24, Conjecture 6.3 and the convention in the preceding paragraph.
+
+Érika Roldán posed Conjecture 6.3 and proved the two-parallel-chord construction (Proposition 5.3), the closed formula for the auxiliary T-partition minimum (Lemma 6.4), and exact values on Pell families (Propositions 6.2 and 6.5). The fixed TrureTuring declaration roldan_three_piece_defect_minimum supplies the attained minimum for every admissible side length.
+
+Previous manuscript commit: `b6b54067f4b12c245d8f8702e8c65c005d7a8954`
+
+## 中文题面
+
+对每个整数 $n\ge 2$，记 $D_3(n)$ 为三角格中边长为 $n$ 的正六边形在所有合法剖分中的最小亏量。令 $x_-=\lfloor n\sqrt{3}\rfloor$，$x_+=x_-+1$。证明罗尔丹猜想
+$$
+D_3(n)=
+\begin{cases}
+\mathrm{II}_n(x_-), & n=2,3,\\
+\min\bigl\{\mathrm{II}_n(x_-),\,\mathrm{II}_n(x_+),\,\mathrm{I}_n(x_-,x_+)\bigr\}, & n\ge 4.
+\end{cases}
+$$
+对每个这样的 $n$，须证明等号右侧是所有合法剖分的亏量下界，并构造达到该下界的合法剖分。
