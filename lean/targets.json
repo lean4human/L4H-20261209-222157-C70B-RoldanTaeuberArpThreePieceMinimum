@@ -24,6 +24,30 @@
           "value": "精确公式刻画每个边长下，三个两两不全等的凸片所能达到的最佳面积均衡程度。"
         }
       },
+      "review": {
+        "boundary_cases": "At side lengths two and three the upper chord length is twice the side length and both associated terms are omitted. The retained T values are six and eight. Starting at side length four, both adjacent chord lengths are strictly interior.",
+        "correspondence": {
+          "conclusion": "The computed candidate belongs to the attainable set at each allowed order and bounds that set from below. These are the two components of IsLeast.",
+          "correspondence": "The lower chord length is the floor of the side length times the square root of three. The Lean auxiliary formulas are doubled before taking their minimum and dividing by two. At two and three only the lower T term is retained.",
+          "definitions": "Axial coordinates and an orientation bit specify each closed unit triangle. Finite sets of these cells count areas and their closed unions are the pieces. The defect is the spread of three such areas.",
+          "hypotheses": "The target ranges over natural side lengths at least two. A partition covers the lattice hexagon with three nonempty convex pieces, disjoint as cell sets, with pairwise noncongruence under arbitrary plane isometries.",
+          "reviewer": "site-review-qZKU22yB9UXyY_2qzMGC6QMZuP1NCUEu-q0uDhQZLJs",
+          "scope": "The global optimum is over all admissible three-piece partitions. The best second cut is an auxiliary minimum. The four-piece and variable-piece questions have their own scopes.",
+          "source_statement": "Érika Roldán states the exact three-piece defect as Conjecture 6.3 on page 24 of the first arXiv version. Section 10 item one repeats it. The preceding paragraph gives the two small-order omissions."
+        },
+        "dependencies": "Section 1 supplies the geometry and area convention. Section 6 gives the two-chord areas and case split. Lemma 6.4 gives the T formula. The target uses Mathlib for finite sets, convexity, the real square root, the floor and IsLeast.",
+        "domains": "Side lengths start at two. The T formula uses integer first chord lengths strictly between the side length and twice that length. The three finite cell sets realize closed regions in a real plane, and their defect is an integer.",
+        "evidence": {
+          "audit_sha256": "cc6e9174ed1246cc34b4cbd5f9e1b40487e53e63aac6057e0753b03503ce912f",
+          "owner_pull_request": 2,
+          "proposal_sha256": "75137c734726a7f83b2fbbf07383f97295f35a28c3013344a4e44b8715747121"
+        },
+        "nonvacuity": "IsLeast requires an admissible partition at the computed value at every allowed side length. The fixed upstream statement supplies a witness and the universal bound in its equivalent cell model.",
+        "preparer": "site-publication-74335b6421d7d42675fde03ffacd80dcd7d22339",
+        "reviewer": "site-review-qZKU22yB9UXyY_2qzMGC6QMZuP1NCUEu-q0uDhQZLJs",
+        "source_sha256": "2ec5ff28cbc3495192c1136ec62145182c06dd9c2f762b469661b2c87b73869c",
+        "target_digest": "1186c4ff73dc06a5cb4e75e09ef6f8d21bb29f6195c57db38f6837166aa17d91"
+      },
       "source": {
         "authors": [
           "Érika Roldán"
@@ -34,7 +58,7 @@
         "revision": "74335b6421d7d42675fde03ffacd80dcd7d22339",
         "sha256": "2ec5ff28cbc3495192c1136ec62145182c06dd9c2f762b469661b2c87b73869c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1186c4ff73dc06a5cb4e75e09ef6f8d21bb29f6195c57db38f6837166aa17d91"
     }
   }
