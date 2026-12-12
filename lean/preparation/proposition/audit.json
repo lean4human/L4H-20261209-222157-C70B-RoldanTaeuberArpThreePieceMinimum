@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At orders two and three the floors are three and five, so the successors equal twice their respective side lengths.",
+      "clause": "side-length-and-chord-bracket",
+      "conclusion": "For each allowed order the same floor is supplied to minimumDefect, whose output is compared with the entire attainable set.",
+      "definitions": "The product of the side length and the square root of three is nonnegative. Its floor and the integer successor are the two chord lengths.",
+      "dependencies": "The source fixes the inputs of the Mathlib real square root and natural floor and uses the integer successor.",
+      "hypotheses": "The side-length premise on the final statement is the lower bound two. Admissibility of partitions is imposed in the attainable set.",
+      "nonvacuity": "The floor exists at every allowed order and the outer binder requires a least attained defect separately at every order.",
+      "quantifiers": "The lattice setup fixes integer side lengths. The natural-number binder with lower bound two covers exactly the source orders.",
+      "scope_and_credit": "Roldán poses the uniform conjecture on page 24. The Pell-family results prove it at particular orders.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Closed inequalities include boundary triangles, and the nonempty-piece conditions apply even at the smallest allowed side length.",
+      "clause": "lattice-partition",
+      "conclusion": "A common cell would give overlapping interiors. Distinct closed cells can meet on edges or vertices, which is allowed by the source partition.",
+      "definitions": "Axial intervals bound each oriented closed cell. Three coordinate strips cut out the regular hexagon and each finite cell union is its piece region.",
+      "dependencies": "Cell.inHex and Cell.triangle express the geometry. The axial basis identifies its coordinate strips with sides on lattice lines.",
+      "hypotheses": "Coverage includes precisely the cells of the hexagon. Pairwise disjointness, nonemptiness and convexity are explicit for all three pieces.",
+      "nonvacuity": "Every nonempty cell set contains an open triangular interior, so each piece has positive area in the paper’s units.",
+      "quantifiers": "For each allowed side length all triples satisfying the same partition conditions can contribute a competing defect.",
+      "scope_and_credit": "Page two gives the lattice and partition definitions. Page four defines the minimum for a fixed piece count, specialized here to three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When two pieces have equal area, they still undergo the same geometric test with no restrictions on alignment.",
+      "clause": "euclidean-noncongruence",
+      "conclusion": "The three negated predicates enforce pairwise noncongruence both for the competing partitions and for the attaining witness.",
+      "definitions": "The axial squared distance is the sum of two coordinate squares and their product. Preservation is equivalent to preservation of Euclidean distance.",
+      "dependencies": "Plane, sqDist, region and Congruent use the axial metric induced by unit basis vectors meeting at sixty degrees.",
+      "hypotheses": "The isometry must send the whole region onto the other region. Arbitrary plane isometries include reflections.",
+      "nonvacuity": "The target requires a witness passing all three pair tests. In particular a reflected copy counts as a congruent piece.",
+      "quantifiers": "All three unordered pairs are tested. Congruence quantifies over plane bijections and checks distances for every pair of plane points.",
+      "scope_and_credit": "The convention is Roldán’s on page two. The auxiliary best-second-cut minimum on page 25 ignores this congruence test.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Ties at either extreme preserve the spread, and defect zero means all three areas equal one another.",
+      "clause": "area-and-defect",
+      "conclusion": "Pieces.defect returns the integer spread in elementary triangle units. The auxiliary candidate calculations use doubled values.",
+      "definitions": "A finite cell count gives a piece area. The nested maximum minus the nested minimum gives the spread of the three areas.",
+      "dependencies": "Finset.card and integer extrema realize the area convention from Section 1, which counts one unit per triangle.",
+      "hypotheses": "Each nonempty convex polyiamond is a union of unit triangular cells, and boundary overlap has area zero.",
+      "nonvacuity": "Every attaining piece triple produces an integer defect by taking its cell counts and comparing their extrema.",
+      "quantifiers": "Each admissible triple contributes the spread of its three piece areas regardless of the ordering of the pieces.",
+      "scope_and_credit": "This is Roldán’s defect for a fixed three-piece partition. The Sophie Taeuber-Arp number also varies the number of pieces.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full-chord term is omitted at orders two and three. From order four both chosen chord lengths are strictly interior.",
+      "clause": "full-chord-term",
+      "conclusion": "Lean computes twice the spread of the three entries in the source formula, before the outer minimum returns to triangle units.",
+      "definitions": "Each cut-off area is its squared chord length minus the squared side length. The remaining area is obtained by subtracting the two areas from the total.",
+      "dependencies": "Section 6 gives the area triple and cites Proposition 5.3 for its realization at the conjectural chord lengths.",
+      "hypotheses": "The source formula uses two chord pieces with at most the side length in strips. The conjecture uses opposite parallel chords cutting fewer strips.",
+      "nonvacuity": "Proposition 5.3 constructs two opposite parallel chords at the candidate lengths with three pairwise noncongruent pieces.",
+      "quantifiers": "The two arguments are the two chord lengths. The candidate uses both adjacent lengths in the branch starting at order four.",
+      "scope_and_credit": "Roldán proves the parallel-chord construction. The conjecture asserts the exact least value over all legal partitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The retained first chord lengths at orders two and three are three and five. The upper lengths would leave the strict domain of the lemma.",
+      "clause": "best-second-cut",
+      "conclusion": "Twice the source maximum is the maximum of twice the imbalance and three times the absolute deviation plus the imbalance.",
+      "definitions": "For the residue from zero to three modulo four, the smaller of the residue and its complement to four is the distance to the nearest multiple.",
+      "dependencies": "The best-second-cut formula on page 25 uses the chord deviation, the distance modulo four and the area spread.",
+      "hypotheses": "The auxiliary minimum varies the second cut with the first chord fixed and ignores congruence. The final problem checks noncongruence separately.",
+      "nonvacuity": "The source lemma attains the auxiliary optimum at an allowed second cut. The target also requires an admissible global witness.",
+      "quantifiers": "Lemma 6.4 fixes an integer side length at least two and an integer first chord length strictly between the side length and its double.",
+      "scope_and_credit": "Roldán gives the proof of Lemma 6.4 and records its discovery credit in the paper’s AI usage statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At two and three both terms with the upper chord are omitted. Four is the first side length where all candidates are used.",
+      "clause": "piecewise-candidate",
+      "conclusion": "The nested minimum on the doubled scale selects the displayed candidate. Exact division by two returns ordinary area-spread units.",
+      "definitions": "The lower chord T term is the only small-order candidate. The other branch minimizes over two T terms and one full-chord term.",
+      "dependencies": "Page 24 supplies the formula and the immediately preceding exception. Lemma 6.4 and the full-chord area triple give the entries.",
+      "hypotheses": "With the lower bound of two in the outer target, the branch test for at most three is precisely the manuscript’s two exceptions.",
+      "nonvacuity": "Each branch has a nonempty finite candidate list. The final IsLeast membership condition requires realization by a legal partition.",
+      "quantifiers": "The two branches exhaust the integer side lengths at least two and define one proposed exact minimum for each side length.",
+      "scope_and_credit": "Section 10 item one restates Conjecture 6.3. The two supporting assertions on page 25 describe a route to its proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both obligations hold at two and three with the shortened candidate and at each higher order with the three-term candidate.",
+      "clause": "attainment-and-lower-bound",
+      "conclusion": "The membership clause supplies a defect equal to the candidate. The lower-bound clause gives candidate at most every admissible defect.",
+      "definitions": "The attainable set consists of integer defects of Pieces satisfying Partitions and Noncongruent. Its specified element is the computed candidate.",
+      "dependencies": "The standard Mathlib IsLeast predicate realizes the manuscript equality. The fixed Trureturing theorem also proves both components.",
+      "hypotheses": "Witnesses and competitors in the set use exactly the admissibility conditions of the frozen assumptions.",
+      "nonvacuity": "The membership clause prevents establishing the bound vacuously over an empty class. The paper assigns infinity to an empty class.",
+      "quantifiers": "At every allowed side length membership supplies a witness, and minimality ranges over all admissible three-piece partitions at that side length.",
+      "scope_and_credit": "Roldán is the original proposer. The fixed Trureturing declaration is credited separately for the later proof of the same optimum.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "75137c734726a7f83b2fbbf07383f97295f35a28c3013344a4e44b8715747121",
+  "repository": "lean4human/L4H-20261209-222157-C70B-RoldanTaeuberArpThreePieceMinimum",
+  "reviewer_operation": "site-review-qZKU22yB9UXyY_2qzMGC6QMZuP1NCUEu-q0uDhQZLJs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first arXiv version defines the geometry, areas and congruence on page two, the fixed-count minimum on page four, the exact conjectural value and exceptions on page 24, and the auxiliary T formula on page 25. The anchored clauses cover the universal side-length quantifier, the full definition of admissibility, the unit of measure, the auxiliary terms and cases, and both parts of the attained minimum. Section 10 reprises the same exact-value question.",
+  "source_digest": "2ec5ff28cbc3495192c1136ec62145182c06dd9c2f762b469661b2c87b73869c",
+  "target_id": "proposition"
+}
